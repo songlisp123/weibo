@@ -1,0 +1,34 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    {% for post in posts %}
+        <div class="content-area">
+             <!--<img src="{{ post.author.userprofile.image.url }}" alt="用户图像" 
+             title="点击我看看" width="20px" height="20px" border_radius="10%">-->
+             <div class="content-area-left">
+                <a href="#">
+                    <img src="{{ post.author.userprofile.image.url }}" title="点击我查看详情" 
+                    class="user-image" >
+                </a>
+                <br>
+                <span>{{ post.author.username }}</span>
+             </div>
+             <div class="content-area-right">
+                <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+                {% if tag %}
+                    <h3>帖子标签:{{ tag.name }}</h3>
+                {% endif %}
+                <p class="tags">
+                    Tags:
+                    {% for tag in post.tags.all %}
+                        <a href="{% url 'blog:post_list_tag' tag.slug %}">
+                            {{ tag.name }}
+                        </a>{% if not forloop.last %},{% endif %}
+                    {% endfor %}
+                </p>
+                <p class="data">{{ post.author }} on {{ post.published }}</p>
+                <div class="user-post">{{ post.body|truncatewords:30 }}</div>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

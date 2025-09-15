@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+{% block title %}添加评论{% endblock %}
+
+{% block content %}
+    {% if comment %}
+        <H2>添加评论成功！</H2> 
+        <p><a href="{{ post.get_absolute_url }}">返回帖子</a></p>
+    {% else %}
+        {% include "blog/include/comment_form.html" %}
+    {% endif %}
+{% endblock %}

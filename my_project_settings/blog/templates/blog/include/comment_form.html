@@ -1,0 +1,6 @@
+<h2>添加评论</h2>
+<form method="post" action="{% url 'blog:post_comment' post.id %}">
+    {{ form.body.as_field_group }}
+    {% csrf_token %}
+    <p><input type="submit" value="评论"></p>
+</form>

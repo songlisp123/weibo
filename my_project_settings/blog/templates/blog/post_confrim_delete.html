@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+  <h2>确定要删除这篇帖子吗？</h2>
+  <p><strong>{{ post.title }}</strong></p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">确认删除</button>
+    <a href="{{ post.get_absolute_url }}">取消</a>
+  </form>
+{% endblock %}

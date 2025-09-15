@@ -1,0 +1,221 @@
+
+/*统配选项，处理全局属性*/
+* {
+    font-family: Cambria, Cochin, Georgia, Times, 'Tmes New Roman', serif;
+}
+h1 {
+    color: rgb(228, 175, 27);
+    font-weight: normal;
+    padding: 0 0 10px 0;
+    border-bottom: 1px solid #dbdbdb;
+}
+
+h2 {
+    color: bisque;
+    font-weight: normal;
+    margin: 10px 0 0 0;
+}
+
+h3 {
+    margin: 20px 0;
+    color: #0f82af;
+}
+p.data {
+    color: #ccc;
+    font-family: georgia,serif;
+    font-size: 12px;
+    font-style: italic;
+}
+
+html {
+    background-color: #222;
+}
+header {
+    width: 100%;
+    font-size: 16px;
+    color: #737373;
+    background-color: #0e2f20;
+}
+.header {
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    width: 80%;
+    height: 150px;
+}
+img {
+    vertical-align: middle;
+}
+/*##########统配选项处理结束##########*/
+
+.left-area {
+    margin-right: 320px;
+}
+/*中间区域内容导航栏开始*/
+/*处理a元素的下划线*/
+a {
+    font-size: 16px;
+    font-weight: 500;
+    color: #00abff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: brown;
+}
+
+.middle-area {
+    margin-right: 20px;
+}
+
+ul a {
+    font-family: 'Gill Sans';
+    font-size: 16px;
+    font-weight: 500;
+    color: #ddd;
+    margin-right: 15px;
+}
+
+/*悬停效果*/
+ul a:hover {
+    color: brown;
+}
+
+/*中间区域内容导航栏结束*/
+
+
+
+/*######导航栏右侧区域开始#######*/
+
+.right-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+
+}
+
+/*####头部导航栏右侧侧区域####*/
+
+/*处理下划线*/
+
+.right-area a {
+    color: #dbdbdb;
+}
+/*下划线处理结束*/
+
+
+/*#####处理左侧部分#####*/
+
+/*#####右侧中间部分#####*/
+.right-area-middle-left {
+    width: 100px;
+    height: 45px;
+    background-color: #0f82af;
+    border-radius: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*#########导航栏处理结束#########*/
+
+/*处理#####content#######*/
+.blog-detail {
+    display: flex;
+    width: 80%;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+#content {
+    width: 60%;
+    color: #dbdbdb;
+}
+
+#sidebar {
+    width: 30%;
+    padding: 10px;
+    background-color: #7c6981;
+    border: 1px solid rgb(146, 146, 146);
+    height: 100%;
+}
+
+.content-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.content-area-left {
+    width: 20%;
+    text-align: center;
+}
+
+
+.content-area-right {
+    width: 80%;
+    padding-left: 20px;
+    border: 1px solid rgb(146, 146, 146);
+}
+
+a .user-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+}
+
+/*处理用户的帖子*/
+.user-post {
+    margin-bottom: 10px;
+}
+
+/*用户修改信息区域调整*/
+.media {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.media .media-body {
+    vertical-align: center;
+    align-content: center;
+    margin-left: 5%;
+}
+
+/*用户信息图像修改*/
+.rounded-circle-account-img  {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+/*用户发表的媒体文件的格式*/
+ .media-section {
+     margin: 20px 0;
+ }
+ 
+ .media-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+     gap: 15px;
+     margin-top: 10px;
+ }
+ 
+ .media-item {
+     border: 1px solid #ddd;
+     padding: 10px;
+     border-radius: 4px;
+ }
+ 
+ .media-item img {
+     max-width: 100%;
+     height: auto;
+ }
+ 
+ .media-item video {
+     max-width: 100%;
+     height: auto;
+ }

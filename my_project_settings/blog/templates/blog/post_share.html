@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    {% if sent %}
+        <h1>邮箱已发送！请检查您的邮箱！</h1>
+        <p>
+            "{{ post.title }}" 成功发送给 {{ form.cleaned_data.to }}.
+        </p>
+    {% else %}
+        <h1>Share " {{ post.title }} " by qq</h1>
+        <form method="post">
+            {{ form.as_p }}
+            {% csrf_token %}
+            <input type="submit" value="发送">
+        </form>
+    {% endif %}
+{% endblock %}

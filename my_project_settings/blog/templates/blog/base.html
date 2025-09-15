@@ -1,0 +1,111 @@
+{% load blog_tag %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh">
+    <head>
+        <meta charset="utf-8">
+        <meta name="author" content="宋宁龙">
+        <meta name="description" content="这是一个回顾联系">
+        <meta name="viewport" content="width=device-width">
+        <title>测试</title>
+        <link rel="stylesheet" href="{% static 'blog/css.css' %}">
+    </head>
+    <body>
+        <header>
+            <!--设置版心-->
+            <div class="header">
+                <!--左侧区域内容-->
+                <div class="left-area">
+                    <div>
+                        <a href="{% url 'blog:post_list' %}" class="user-picture" target="_self" target="_self">
+                            <img src="{% static 'images/blog.png' %}" alt="用户图像" 
+                            width="60px" height="60px" title="点击我？">
+                        </a>
+                    </div>
+                </div>
+                <div class="middle-area">
+                    <nav>
+                        <ul>
+                            <a href="#">PROJECT HOMEPAGE</a>
+                            <a href="#">DOWNLAOD</a>
+                            <a href="#">DOCUMENTATION</a>
+                            <a href="#">CODE</a>
+                            <a href="#">ISSUES</a>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="right-area">
+                    <div class="right-area-middle">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'profile' %}">欢迎您，<strong>{{ user.username }}</strong></a> 
+                            <form method="post" action="{% url 'logout' %}">
+                              {% csrf_token %}
+                              <button type="submit"  style="background-color: #9cb1bf;">Logout</button>
+                            </form>
+                        {% else %}
+                            <div class="right-area-middle-left">
+                                <div class="right-area-middle-left-picture">
+                                    <img src="{% static 'images/user-button.png' %}" alt="图标"
+                                    width="20px" height="20px">
+                                </div>
+                                    <div class="right-area-middle-left-text">
+                                            <a href="{% url 'login' %}" title="点击登录">登录</a>
+                                    </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="right-area-right">
+                        <a href="#">
+                            <img src="{% static 'images/manu.png' %}" alt="菜单"
+                            width="45px" height="45px" title="点击我查找更多内容">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="blog-detail">
+            <div id="content">
+                {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                      </div>
+                    {% endfor %}
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <h1>{{ user.username }}的博客</h1>
+                {% else %}
+                    <h1>我的博客</h1>
+                {% endif %}
+                {% block content %}
+                {% endblock %}
+            </div>
+            <div id="sidebar">
+                <h2>My blog</h2>
+                <p>这是帖子的整体导航</p>
+                <p>本站共收录{% total_post %}篇帖子</p>
+                <p>
+                    <a href="{% url 'blog:post_feed' %}">
+                        订阅我的RSS种子
+                    </a>
+                </p>
+                <div>
+                    <nav>
+                        <ul>
+                            <li><a href="{% url 'blog:create_post' %}">发布帖子</a></li>
+                            <li><a href="#">最新帖子</a>
+                                {% show_lastest_posts 4 %}
+                            </li>
+                            <li><a href="#">最多评论</a>
+                                {% get_most_commented_posts 4 %}
+                            </li>
+                            <li><a href="#">喜欢最多</a></li>
+                            <li><a href="#">点赞最多</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div> 
+        </div>
+    </body>
+</html>
